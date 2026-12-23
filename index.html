@@ -111,10 +111,10 @@ html body .tour .lbl{top:86px}
 
 <style>
 .hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#0e1420}
-.hero .slides{position:absolute;inset:0;transform:scale(calc(1 + var(--z,0)*.15));transform-origin:50% 40%}
+.hero .slides{position:absolute;inset:-16px -26px;transform:scale(calc(1 + var(--z,0)*.15));transform-origin:50% 40%}
 .hero .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:kb 24s infinite}
 .hero .slides img:nth-child(2){animation-delay:6s}.hero .slides img:nth-child(3){animation-delay:12s}.hero .slides img:nth-child(4){animation-delay:18s}
-@keyframes kb{0%{opacity:0;transform:scale(1.12) translateX(1.5%)}4%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1) translateX(-1.5%)}100%{opacity:0}}
+@keyframes kb{0%{opacity:0;transform:scale(1.12) translateX(1.5%)}4%{opacity:1}25%{opacity:1}31%{opacity:0;transform:scale(1.05) translateX(-1.5%)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.hero .slides img:first-child{opacity:1}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,20,32,.55) 0%,rgba(14,20,32,.15) 35%,rgba(14,20,32,.94) 100%);pointer-events:none}
 .hero .txt{position:relative;z-index:2;padding:0 max(5vw,18px) clamp(64px,10vh,120px);max-width:1240px;width:100%;margin:0 auto}
@@ -567,7 +567,7 @@ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.tar
 // pinned horizontal gammes (desktop)
 function gs(){if(!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);const mm=gsap.matchMedia();mm.add("(min-width: 900px)",()=>{const rail=document.getElementById("rail"),sec=document.getElementById("gammes");rail.style.overflow="visible";rail.style.scrollSnapType="none";const dist=()=>rail.scrollWidth-rail.clientWidth+40;const tw=gsap.to(rail,{x:()=>-dist(),ease:"none",scrollTrigger:{trigger:sec,start:"top top",end:()=>"+="+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});rail.querySelectorAll(".ph img:first-child").forEach(im=>gsap.fromTo(im,{xPercent:-8,scale:1.15},{xPercent:8,ease:"none",scrollTrigger:{trigger:sec,start:"top top",end:()=>"+="+dist(),scrub:true}}));document.querySelector(".rnav").style.display="none";return()=>{rail.style.overflow="";rail.style.scrollSnapType="";document.querySelector(".rnav").style.display=""}});gsap.utils.toArray(".band h2").forEach(h=>{if(h.getBoundingClientRect().top>innerHeight)gsap.from(h,{y:40,opacity:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:h,start:"top 85%"}})})}
 // chargement différé : le site et le devis marchent même si cette bibliothèque est lente ou absente ; on ne l'active que si le visiteur est encore en haut de page
-if(!rm&&innerWidth>=900){const ad=(u,cb)=>{const e=document.createElement("script");e.src=u;e.async=true;e.onload=cb;document.head.appendChild(e)},B="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/";ad(B+"gsap.min.js",()=>ad(B+"ScrollTrigger.min.js",()=>{if(scrollY<innerHeight)gs()}))}
+if(!rm&&innerWidth>=900&&!location.hash){const ad=(u,cb)=>{const e=document.createElement("script");e.src=u;e.async=true;e.onload=cb;document.head.appendChild(e)},B="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/";ad(B+"gsap.min.js",()=>ad(B+"ScrollTrigger.min.js",()=>{if(scrollY<innerHeight&&!location.hash)gs()}))}
 }
 </script>
 <audio id="sono" src="audio/sono_agt.mp3" preload="none"></audio>
