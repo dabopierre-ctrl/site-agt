@@ -600,7 +600,7 @@ new MutationObserver(lbl).observe(document.documentElement,{attributes:true,attr
 // Grille AGT « Solutions construction 2026 » (F CFA/m², bâtiment seul) ; bornes hautes des gammes ouvertes pour le calcul
 const TI=[[220000,250000],[250000,320000],[320000,420000],[420000,550000],[550000,800000]],OPEN=[1,0,0,0,1];
 const TYP=[1.00,1.05,0.96,1.04,0.92,1.00];          // villa, duplex/triplex, immeuble d'appartements, bureaux, local commercial
-const LVK=[1.03,1.00,1.03,1.06,1.10],KL=n=>n<5?LVK[n]:1.10+.025*(n-4); // RDC à R+4, puis +2,5 % par niveau (hypothèse à valider par AGT)
+const KL=n=>n<1?1.03:1+.025*(Math.min(n,4)-1)+.03*Math.max(0,Math.min(n,10)-4)+.035*Math.max(0,n-10); // par étage : R+2 à R+4 +2,5 %, R+5 à R+10 +3 %, R+11 et plus +3,5 % (à confirmer par le technicien AGT)
 const LMAX=100,QK=5;                            // niveaux libres pour tous les ouvrages : boutons RDC à R+5, saisie libre au-delà
 const ZK=[1.00,1.03,1.08];                     // Grand Abidjan, périphérie, intérieur du pays
 const SOL=[[1.00,1.00],[1.02,1.06],[1.08,1.15]];// sol connu, inconnu, bas-fond / lagunaire / remblai
